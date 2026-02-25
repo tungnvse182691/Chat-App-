@@ -1,0 +1,89 @@
+============================================================
+       HƯỚNG DẪN SỬ DỤNG CHAT APP - NHẮN TIN NỘI MẠNG (LAN)
+============================================================
+
+YÊU CẦU:
+  - Tất cả thiết bị phải kết nối CÙNG một mạng WiFi hoặc LAN
+  - Chỉ CẦN 1 máy chạy backend (máy chủ), các máy còn lại chỉ cần trình duyệt
+
+------------------------------------------------------------
+BƯỚC 1 — KHỞI ĐỘNG MÁY CHỦ (chỉ 1 người làm bước này)
+------------------------------------------------------------
+
+  1. Đảm bảo MySQL đang chạy
+     - User  : root
+     - Pass  : 12345
+     - DB    : chatapp
+
+  2. Mở PowerShell, chạy lệnh:
+
+       cd c:\ChatApp\ChatApp.API
+       dotnet run
+
+  3. Chờ đến khi thấy dòng:
+       Now listening on: http://0.0.0.0:5000
+
+  4. Tìm địa chỉ IP LAN của máy chủ:
+     - Mở PowerShell, gõ:  ipconfig
+     - Tìm dòng "IPv4 Address" dạng 192.168.x.x
+     - Ví dụ: 192.168.1.100
+
+  5. Thông báo IP này cho mọi người trong nhóm
+
+------------------------------------------------------------
+BƯỚC 2 — KẾT NỐI TỪ CÁC MÁY KHÁC
+------------------------------------------------------------
+
+  Mỗi người mở trình duyệt (Chrome, Edge, Firefox...) và vào:
+
+       http://<IP-máy-chủ>:5000/test-chat.html
+
+  Ví dụ:  http://192.168.1.100:5000/test-chat.html
+
+  (Máy chủ cũng có thể dùng:  http://localhost:5000/test-chat.html)
+
+------------------------------------------------------------
+BƯỚC 3 — ĐĂNG NHẬP VÀ NHẮN TIN
+------------------------------------------------------------
+
+  Trong trang web vừa mở:
+
+  1. Ô "Server IP":
+       - Máy chủ nhập  : localhost
+       - Máy khác nhập : IP máy chủ (vd: 192.168.1.100)
+
+  2. Ô "Tên người dùng":
+       - Mỗi người nhập tên của mình (vd: An, Bình, Chi...)
+
+  3. Ô "Conversation ID":
+       - TẤT CẢ mọi người cần nhập CÙNG một ID để vào chung phòng
+       - Ví dụ: nhóm1   hoặc   lop10a   hoặc   phongkhach
+
+  4. Bấm nút "Kết Nối"
+
+  5. Bắt đầu nhắn tin! Tin nhắn sẽ hiện ngay lập tức cho tất cả mọi người.
+
+------------------------------------------------------------
+XỬ LÝ SỰ CỐ
+------------------------------------------------------------
+
+  Máy khác không truy cập được server?
+  → Chạy lệnh sau trên MÁY CHỦ để mở cổng tường lửa:
+
+       netsh advfirewall firewall add rule name="ChatApp" dir=in action=allow protocol=TCP localport=5000
+
+  Trang web báo lỗi kết nối SignalR?
+  → Kiểm tra lại IP nhập đúng chưa
+  → Kiểm tra máy chủ đã chạy "dotnet run" chưa
+  → Đảm bảo cùng mạng WiFi/LAN
+
+------------------------------------------------------------
+GHI CHÚ
+------------------------------------------------------------
+
+  - Hỗ trợ nhiều phòng chat: chỉ cần dùng Conversation ID khác nhau
+  - Hỗ trợ gửi file và hình ảnh
+  - Không cần cài thêm phần mềm, chỉ cần trình duyệt web
+  - Chỉ dùng trong mạng nội bộ, không truy cập được từ Internet
+
+============================================================
